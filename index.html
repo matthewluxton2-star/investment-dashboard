@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Options — $500k NZD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1117;--surface:#1a1d27;--border:#2a2d3a;
+  --text:#e2e8f0;--muted:#64748b;
+  --green:#10b981;--red:#ef4444;--amber:#f59e0b;--blue:#3b82f6;--purple:#8b5cf6;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header{padding:14px 24px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between}
+.h-title{font-size:1.15rem;font-weight:700;letter-spacing:-0.01em}
+.h-sub{font-size:0.75rem;color:var(--muted);margin-top:2px}
+.h-right{display:flex;gap:12px;align-items:center}
+.badge{padding:4px 10px;border-radius:20px;font-size:0.72rem;font-weight:600}
+.badge-blue{background:rgba(59,130,246,.15);color:var(--blue)}
+.status{padding:7px 24px;font-size:0.75rem;border-bottom:1px solid var(--border);transition:color .3s}
+nav{display:flex;gap:3px;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{padding:7px 14px;border-radius:7px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:0.82rem;font-weight:500;white-space:nowrap;transition:all .2s}
+.tab:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.tab.active{background:rgba(59,130,246,.15);color:var(--blue)}
+.pane{display:none;padding:24px;max-width:1400px}
+.pane.active{display:block}
+.btn{padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-size:0.78rem}
+.btn:hover{background:rgba(255,255,255,.05)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card-title{font-size:0.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.card-val{font-size:1.7rem;font-weight:700}
+.card-sub{font-size:0.8rem;color:var(--muted);margin-top:3px}
+.mb16{margin-bottom:16px}.mb24{margin-bottom:24px}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sc.growth::before{background:var(--purple)}
+.sc.income::before{background:var(--green)}
+.sc.etf::before{background:var(--blue)}
+.sc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.sc-ticker{font-size:1.2rem;font-weight:700}
+.sc-name{font-size:0.8rem;color:var(--muted)}
+.sc-price{text-align:right}
+.sc-price .p{font-size:1.4rem;font-weight:600}
+.sc-price .c{font-size:0.8rem}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.sc-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.ml{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mv{font-size:0.88rem;font-weight:600;margin-top:2px}
+.thesis{font-size:0.78rem;color:var(--muted);margin-top:12px;line-height:1.6}
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:0.68rem;font-weight:600;margin-right:4px;margin-top:4px}
+.t-s{background:rgba(16,185,129,.15);color:var(--green)}
+.t-nzx{background:rgba(139,92,246,.15);color:var(--purple)}
+.t-us{background:rgba(245,158,11,.15);color:var(--amber)}
+.t-hi{background:rgba(239,68,68,.15);color:var(--red)}
+.t-med{background:rgba(245,158,11,.15);color:var(--amber)}
+.t-lo{background:rgba(16,185,129,.15);color:var(--green)}
+.alloc-bar{display:flex;border-radius:8px;overflow:hidden;height:30px;margin:16px 0}
+.seg{display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:600;color:#fff}
+.alloc-legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.leg{display:flex;align-items:center;gap:8px;font-size:0.8rem}
+.dot{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:10px 14px;font-size:0.7rem;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);font-size:0.85rem}
+tr:last-child td{border-bottom:none}
+.win{color:var(--green);font-weight:600}
+.proj-label{display:block;font-size:0.7rem;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.proj-input{width:100%;padding:8px 11px;background:var(--bg);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:0.88rem;margin-bottom:14px}
+.proj-result{font-size:1.9rem;font-weight:700;color:var(--green)}
+.callout{padding:14px 16px;border-radius:8px;font-size:0.84rem;margin-bottom:20px;border-left:3px solid;line-height:1.6}
+.info{background:rgba(59,130,246,.08);border-color:var(--blue)}
+.warn{background:rgba(245,158,11,.08);border-color:var(--amber)}
+.success{background:rgba(16,185,129,.08);border-color:var(--green)}
+.sec-head{margin-bottom:20px}
+.sec-head h2{font-size:1.05rem;font-weight:600;margin-bottom:3px}
+.sec-head p{font-size:0.84rem;color:var(--muted)}
+.prop-win{color:var(--green);font-weight:600}
+.prop-lose{color:var(--red)}
+.opt-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.opt-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.opt-card.res-lev::before{background:var(--amber)}
+.opt-card.com-lev::before{background:var(--blue)}
+.opt-card.res-unl::before{background:var(--green)}
+.opt-card.shares-opt::before{background:var(--purple)}
+.opt-label{display:inline-block;padding:3px 9px;border-radius:4px;font-size:0.68rem;font-weight:600;margin-bottom:10px}
+.opt-label.amber{background:rgba(245,158,11,.15);color:var(--amber)}
+.opt-label.blue{background:rgba(59,130,246,.15);color:var(--blue)}
+.opt-label.green{background:rgba(16,185,129,.15);color:var(--green)}
+.opt-label.purple{background:rgba(139,92,246,.15);color:var(--purple)}
+.opt-title{font-size:1rem;font-weight:700;margin-bottom:2px}
+.opt-sub{font-size:0.78rem;color:var(--muted);margin-bottom:14px}
+.opt-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:14px}
+.opt-stat .sl{font-size:0.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.opt-stat .sv{font-size:0.95rem;font-weight:700;margin-top:2px}
+.opt-rows td:first-child{color:var(--muted);font-size:0.8rem;width:52%}
+.opt-rows td:last-child{font-size:0.82rem;font-weight:500}
+@media(max-width:768px){.g2,.g3,.g4{grid-template-columns:1fr}.alloc-legend{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="h-title">Investment Options — $500k NZD</div>
+    <div class="h-sub" id="hdate"></div>
+  </div>
+  <div class="h-right">
+    <span class="badge badge-blue">$500,000 NZD</span>
+    <span style="font-size:0.78rem;color:var(--muted)">Prices: <span id="upd">—</span></span>
+    <button class="btn" onclick="fetchPrices()">Refresh prices</button>
+  </div>
+</header>
+
+<div class="status" id="status" style="color:var(--amber)">Fetching live market data...</div>
+
+<nav>
+  <button class="tab active" onclick="tab('overview',this)">Overview</button>
+  <button class="tab" onclick="tab('growth',this)">Growth Picks</button>
+  <button class="tab" onclick="tab('income',this)">Dividend Income</button>
+  <button class="tab" onclick="tab('etfs',this)">ETFs</button>
+  <button class="tab" onclick="tab('property',this)">Property Options</button>
+</nav>
+
+<!-- ═══ OVERVIEW ═══ -->
+<div id="pane-overview" class="pane active">
+  <div class="sec-head"><h2>Portfolio Snapshot</h2><p>Suggested allocation for $500k NZD — diversified across growth, income, and index ETFs</p></div>
+
+  <div class="g4 mb24">
+    <div class="card"><div class="card-title">Total Capital</div><div class="card-val" style="color:var(--blue)">$500,000</div><div class="card-sub">NZD to deploy</div></div>
+    <div class="card"><div class="card-title">Est. Annual Dividends</div><div class="card-val" style="color:var(--green)">~$11,500</div><div class="card-sub">from $200k income bucket at ~5.7% avg</div></div>
+    <div class="card"><div class="card-title">Growth Upside (3yr)</div><div class="card-val" style="color:var(--purple)">20–60%</div><div class="card-sub">on the $125k growth bucket</div></div>
+    <div class="card"><div class="card-title">Max Single Position</div><div class="card-val" style="color:var(--amber)">$75k</div><div class="card-sub">15% cap per holding</div></div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">Allocation — $500k NZD</div>
+    <div class="alloc-bar">
+      <div class="seg" style="flex:40;background:#10b981">Income 40%</div>
+      <div class="seg" style="flex:25;background:#8b5cf6">Growth 25%</div>
+      <div class="seg" style="flex:25;background:#3b82f6">ETFs 25%</div>
+      <div class="seg" style="flex:10;background:#f59e0b">Buffer 10%</div>
+    </div>
+    <div class="alloc-legend">
+      <div class="leg"><div class="dot" style="background:#10b981"></div><div><strong>$200k — Income</strong><br><span style="color:var(--muted);font-size:0.73rem">NZ dividend stocks</span></div></div>
+      <div class="leg"><div class="dot" style="background:#8b5cf6"></div><div><strong>$125k — Growth</strong><br><span style="color:var(--muted);font-size:0.73rem">High-growth equities</span></div></div>
+      <div class="leg"><div class="dot" style="background:#3b82f6"></div><div><strong>$125k — ETFs</strong><br><span style="color:var(--muted);font-size:0.73rem">Index funds (NZX-listed)</span></div></div>
+      <div class="leg"><div class="dot" style="background:#f59e0b"></div><div><strong>$50k — Buffer</strong><br><span style="color:var(--muted);font-size:0.73rem">Cash / term deposit</span></div></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title mb16">Suggested Positions</div>
+      <table>
+        <thead><tr><th>Stock</th><th>Bucket</th><th>NZD</th></tr></thead>
+        <tbody>
+          <tr><td>Contact Energy (CEN.NZ)</td><td style="color:var(--green)">Income</td><td>$50,000</td></tr>
+          <tr><td>Meridian Energy (MEL.NZ)</td><td style="color:var(--green)">Income</td><td>$50,000</td></tr>
+          <tr><td>Spark NZ (SPK.NZ)</td><td style="color:var(--green)">Income</td><td>$50,000</td></tr>
+          <tr><td>Infratil (IFT.NZ)</td><td style="color:var(--green)">Income</td><td>$50,000</td></tr>
+          <tr><td>Rocket Lab (RKLB)</td><td style="color:var(--purple)">Growth</td><td>$50,000</td></tr>
+          <tr><td>Palantir (PLTR)</td><td style="color:var(--purple)">Growth</td><td>$40,000</td></tr>
+          <tr><td>IonQ (IONQ)</td><td style="color:var(--purple)">Growth</td><td>$35,000</td></tr>
+          <tr><td>Smartshares US 500 (USF.NZ)</td><td style="color:var(--blue)">ETF</td><td>$75,000</td></tr>
+          <tr><td>Smartshares NZ Top 50 (FNZ.NZ)</td><td style="color:var(--blue)">ETF</td><td>$50,000</td></tr>
+          <tr><td>Cash / Term Deposit</td><td style="color:var(--amber)">Buffer</td><td>$50,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title mb16">Why This Mix</div>
+      <div style="font-size:0.84rem;line-height:1.75;color:var(--muted)">
+        <p class="mb16"><strong style="color:var(--text)">Income bucket (40%)</strong> — NZ dividend stocks generate ~$11.5k/year with imputation credits offsetting most personal tax. Contact and Meridian are renewable energy plays with reliable cashflows and 5–7% gross yields.</p>
+        <p class="mb16"><strong style="color:var(--text)">Growth bucket (25%)</strong> — RKLB is NZ-founded, in a multi-year launch and satellite services ramp. PLTR benefits from the AI/defence wave. IONQ is a speculative quantum computing bet — position size reflects that.</p>
+        <p class="mb16"><strong style="color:var(--text)">ETF bucket (25%)</strong> — Broad US and NZ market exposure through NZX-listed Smartshares. PIE tax treatment caps the rate at 28% even at higher income tax brackets.</p>
+        <p><strong style="color:var(--text)">Buffer (10%)</strong> — $50k in a term deposit at ~4.5% earns ~$2,250/year while providing dry powder to deploy into dips.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GROWTH ═══ -->
+<div id="pane-growth" class="pane">
+  <div class="sec-head"><h2>Growth Picks</h2><p>Early-to-mid stage companies with asymmetric upside. Position size limits downside if any go to zero.</p></div>
+
+  <div class="callout warn"><strong>Risk note:</strong> All three are pre- or near-profitability and carry 30–60% annual volatility. The $125k allocation means a full wipeout on this bucket hurts but doesn't break the portfolio.</div>
+
+  <div class="g3 mb24">
+    <div class="sc growth">
+      <div class="sc-head">
+        <div><div class="sc-ticker">RKLB</div><div class="sc-name">Rocket Lab USA</div></div>
+        <div class="sc-price"><div class="p" id="p-RKLB">—</div><div class="c" id="c-RKLB">loading</div></div>
+      </div>
+      <span class="tag t-us">NYSE</span><span class="tag t-hi">High Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Suggest</div><div class="mv">$50,000</div></div>
+        <div><div class="ml">Dividend</div><div class="mv">None</div></div>
+        <div><div class="ml">52W Range</div><div class="mv" id="r-RKLB">—</div></div>
+      </div>
+      <div class="thesis">NZ-founded. Electron launch vehicle operating at scale. Neutron (medium-lift) in development. Space Systems division scaling fast — key to higher-margin recurring revenue. Contracts with NASA, DoD, and commercial operators. Revenue ~50% y/y growth. Path to profitability 2026–27.</div>
+    </div>
+
+    <div class="sc growth">
+      <div class="sc-head">
+        <div><div class="sc-ticker">PLTR</div><div class="sc-name">Palantir Technologies</div></div>
+        <div class="sc-price"><div class="p" id="p-PLTR">—</div><div class="c" id="c-PLTR">loading</div></div>
+      </div>
+      <span class="tag t-us">NYSE</span><span class="tag t-hi">High Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Suggest</div><div class="mv">$40,000</div></div>
+        <div><div class="ml">Dividend</div><div class="mv">None</div></div>
+        <div><div class="ml">52W Range</div><div class="mv" id="r-PLTR">—</div></div>
+      </div>
+      <div class="thesis">AI/data platform for government and enterprise. AIP (AI Platform) driving accelerating commercial adoption. Profitable since 2023. Deep moat from classified government integrations. Structurally benefits from rising US defence and intelligence budgets.</div>
+    </div>
+
+    <div class="sc growth">
+      <div class="sc-head">
+        <div><div class="sc-ticker">IONQ</div><div class="sc-name">IonQ Inc</div></div>
+        <div class="sc-price"><div class="p" id="p-IONQ">—</div><div class="c" id="c-IONQ">loading</div></div>
+      </div>
+      <span class="tag t-us">NYSE</span><span class="tag t-hi">High Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Suggest</div><div class="mv">$35,000</div></div>
+        <div><div class="ml">Dividend</div><div class="mv">None</div></div>
+        <div><div class="ml">52W Range</div><div class="mv" id="r-IONQ">—</div></div>
+      </div>
+      <div class="thesis">Pure-play quantum computing. Cloud partnerships with AWS, Azure, Google. Quantum is where AI was in 2015 — early and speculative, but hyperscaler and government money is already committed. Treat as a lottery ticket allocation. Very long time horizon (5–10yr).</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title mb16">On Partly — Not Yet Listed</div>
+    <div style="border:1px dashed var(--border);border-radius:8px;padding:16px;font-size:0.84rem;color:var(--muted);line-height:1.7">
+      <strong style="color:var(--text)">Partly (NZ automotive parts marketplace)</strong> is venture-backed and not publicly listed. To get exposure you'd need to invest directly as a sophisticated investor or through a VC fund.<br><br>
+      The closest listed analogue with similar marketplace economics is <strong style="color:var(--text)">Copart (CPRT)</strong> — global auto salvage marketplace, asset-light, strong network effects. Worth watching Partly for an IPO in the next 2–4 years. For broader NZ startup exposure, <strong style="color:var(--text)">Icehouse Ventures</strong> runs retail-accessible VC funds.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INCOME ═══ -->
+<div id="pane-income" class="pane">
+  <div class="sec-head"><h2>Dividend Income</h2><p>NZ-listed dividend stocks with imputation credits — reliable cashflow from day one.</p></div>
+
+  <div class="callout success"><strong>Tax advantage (NZ):</strong> Fully imputed NZ dividends carry a 28% company tax credit. At a 33% personal tax rate, effective additional tax is only 5% — making a 5.5% gross yield significantly better than an equivalent bank deposit after tax.</div>
+
+  <div class="g2 mb24">
+    <div class="sc income">
+      <div class="sc-head">
+        <div><div class="sc-ticker">CEN.NZ</div><div class="sc-name">Contact Energy</div></div>
+        <div class="sc-price"><div class="p" id="p-CEN.NZ">—</div><div class="c" id="c-CEN.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-lo">Low-Med Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Suggest</div><div class="mv">$50,000</div></div>
+        <div><div class="ml">Est. Yield</div><div class="mv">~5.5%</div></div>
+        <div><div class="ml">52W Range</div><div class="mv" id="r-CEN.NZ">—</div></div>
+      </div>
+      <div class="thesis">NZ's largest energy retailer and geothermal generator. Renewable generation base, stable cashflows, fully imputed dividends. Growing into EV charging and green hydrogen. Income anchor with modest capital growth as electrification demand grows.</div>
+    </div>
+
+    <div class="sc income">
+      <div class="sc-head">
+        <div><div class="sc-ticker">MEL.NZ</div><div class="sc-name">Meridian Energy</div></div>
+        <div class="sc-price"><div class="p" id="p-MEL.NZ">—</div><div class="c" id="c-MEL.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-lo">Low-Med Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Suggest</div><div class="mv">$50,000</div></div>
+        <div><div class="ml">Est. Yield</div><div class="mv">~5.0%</div></div>
+        <div><div class="ml">52W Range</div><div class="mv" id="r-MEL.NZ">—</div></div>
+      </div>
+      <div class="thesis">100% renewable electricity from hydro and wind. Government majority shareholder adds stability. Benefits from data centre demand growth in NZ. Consistent fully-imputed dividend history. One of the most defensive NZX-listed income stocks.</div>
+    </div>
+
+    <div class="sc income">
+      <div class="sc-head">
+        <div><div class="sc-ticker">SPK.NZ</div><div class="sc-name">Spark NZ</div></div>
+        <div class="sc-price"><div class="p" id="p-SPK.NZ">—</div><div class="c" id="c-SPK.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-med">Med Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Suggest</div><div class="mv">$50,000</div></div>
+        <div><div class="ml">Est. Yield</div><div class="mv">~7%</div></div>
+        <div><div class="ml">52W Range</div><div class="mv" id="r-SPK.NZ">—</div></div>
+      </div>
+      <div class="thesis">NZ's largest telco — mobile, broadband, cloud, and data centres. Share price has compressed, pushing yield to ~7% — an attractive entry point. Historically fully imputed. Turnaround potential as 5G and cloud services scale.</div>
+    </div>
+
+    <div class="sc income">
+      <div class="sc-head">
+        <div><div class="sc-ticker">IFT.NZ</div><div class="sc-name">Infratil</div></div>
+        <div class="sc-price"><div class="p" id="p-IFT.NZ">—</div><div class="c" id="c-IFT.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-med">Med Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Suggest</div><div class="mv">$50,000</div></div>
+        <div><div class="ml">Est. Yield</div><div class="mv">~3%</div></div>
+        <div><div class="ml">52W Range</div><div class="mv" id="r-IFT.NZ">—</div></div>
+      </div>
+      <div class="thesis">Infrastructure investment company: renewable energy, data centres (CDC, one of Australia's largest), and healthcare assets. Lower yield but strong capital growth track record — bridges income and growth. Holdings across NZ, AU, US, and Europe.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title mb16">Dividend Income Projector</div>
+    <div class="g2">
+      <div>
+        <label class="proj-label">Capital in income stocks (NZD)</label>
+        <input class="proj-input" type="number" id="pi-cap" value="200000" oninput="proj()">
+        <label class="proj-label">Average gross yield (%)</label>
+        <input class="proj-input" type="number" id="pi-yld" value="5.1" step="0.1" oninput="proj()">
+        <label class="proj-label">Income tax rate</label>
+        <select class="proj-input" id="pi-tax" onchange="proj()">
+          <option value="0.105">10.5%</option>
+          <option value="0.175">17.5%</option>
+          <option value="0.30">30%</option>
+          <option value="0.33" selected>33%</option>
+          <option value="0.39">39%</option>
+        </select>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;padding:8px">
+        <div style="color:var(--muted);font-size:0.78rem;margin-bottom:4px">Annual gross dividends</div>
+        <div class="proj-result" id="po-gross">$10,200</div>
+        <div style="color:var(--muted);font-size:0.78rem;margin-top:18px;margin-bottom:4px">After-tax (with full imputation credits)</div>
+        <div style="font-size:1.5rem;font-weight:600" id="po-net">$9,180</div>
+        <div style="color:var(--muted);font-size:0.73rem;margin-top:6px">Assumes fully imputed dividends at 28% company tax</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ETFs ═══ -->
+<div id="pane-etfs" class="pane">
+  <div class="sec-head"><h2>ETFs — Diversified Base</h2><p>Low-cost index exposure via NZX-listed Smartshares. Backbone of long-term compounding.</p></div>
+
+  <div class="callout info"><strong>PIE advantage (NZ):</strong> Smartshares funds are PIE (Portfolio Investment Entity) funds. Earnings are taxed at your Prescribed Investor Rate — capped at 28% — even at higher income tax brackets. That's a meaningful saving on international equity growth over 10+ years.</div>
+
+  <div class="g2 mb24">
+    <div class="sc etf">
+      <div class="sc-head">
+        <div><div class="sc-ticker">USF.NZ</div><div class="sc-name">Smartshares US 500</div></div>
+        <div class="sc-price"><div class="p" id="p-USF.NZ">—</div><div class="c" id="c-USF.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-lo">Low-Med Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Suggest</div><div class="mv">$75,000</div></div>
+        <div><div class="ml">MER</div><div class="mv">~0.35%</div></div>
+        <div><div class="ml">Tracks</div><div class="mv">S&amp;P 500</div></div>
+      </div>
+      <div class="thesis">NZX-listed S&P 500 tracker. Removes FX complexity, qualifies for PIE tax treatment, and gives you the 500 largest US companies. Historical return ~12% p.a. USD. Currency unhedged — NZD/USD movements affect your NZD return. Hedged variant: NZH.NZ.</div>
+    </div>
+
+    <div class="sc etf">
+      <div class="sc-head">
+        <div><div class="sc-ticker">FNZ.NZ</div><div class="sc-name">Smartshares NZ Top 50</div></div>
+        <div class="sc-price"><div class="p" id="p-FNZ.NZ">—</div><div class="c" id="c-FNZ.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-lo">Low-Med Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Suggest</div><div class="mv">$50,000</div></div>
+        <div><div class="ml">MER</div><div class="mv">~0.50%</div></div>
+        <div><div class="ml">Tracks</div><div class="mv">NZX Top 50</div></div>
+      </div>
+      <div class="thesis">Broad NZ equity exposure — top 50 NZX companies. Overlaps with individual income stock picks, so size accordingly. Automatic rebalancing. Lower concentration risk. Includes CEN, MEL, SPK, IFT already.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title mb16">Other ETFs to Consider</div>
+    <table>
+      <thead><tr><th>Fund</th><th>Ticker</th><th>Exposure</th><th>Why Consider</th></tr></thead>
+      <tbody>
+        <tr><td>Smartshares Total World</td><td>TWF.NZ</td><td>Global equities</td><td>Broader than US-only; adds EU, Japan, EM exposure</td></tr>
+        <tr><td>Smartshares Australian</td><td>AUS.NZ</td><td>ASX 200</td><td>AUD exposure; AU has higher-yielding dividend stocks</td></tr>
+        <tr><td>Smartshares Global Bonds</td><td>AGB.NZ</td><td>Global bonds</td><td>Defensive allocation as you shift to wealth preservation</td></tr>
+        <tr><td>Smartshares US 500 Hedged</td><td>NZH.NZ</td><td>S&P 500 (NZD hedged)</td><td>US exposure without FX risk on NZD/USD moves</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ PROPERTY ═══ -->
+<div id="pane-property" class="pane">
+  <div class="sec-head"><h2>Investment Options — Side by Side</h2><p>Four ways to deploy $500k NZD. Each has a different risk profile, cashflow shape, and wealth-building mechanic.</p></div>
+
+  <div class="g2 mb24">
+    <div class="opt-card res-lev">
+      <span class="opt-label amber">Option 1</span>
+      <div class="opt-title">Residential Property — Leveraged</div>
+      <div class="opt-sub">$500k as 20% deposit on a $2.5m residential property</div>
+      <div class="opt-stat-row">
+        <div class="opt-stat"><div class="sl">Asset value</div><div class="sv">$2.5m</div></div>
+        <div class="opt-stat"><div class="sl">Mortgage</div><div class="sv">$2.0m</div></div>
+        <div class="opt-stat"><div class="sl">Gross yield</div><div class="sv">3.5–5%</div></div>
+      </div>
+      <table class="opt-rows">
+        <tbody>
+          <tr><td>Annual gross rent</td><td>~$87–125k on $2.5m</td></tr>
+          <tr><td>Costs (rates, insurance, mgmt)</td><td class="prop-lose">~$25–35k/yr (owner pays)</td></tr>
+          <tr><td>Mortgage servicing (~7.5%)</td><td class="prop-lose">~$150k/yr</td></tr>
+          <tr><td>Annual net cashflow</td><td class="prop-lose">Negative $50–90k early</td></tr>
+          <tr><td>Capital growth (7% on $2.5m)</td><td class="prop-win">+$175k/yr on paper</td></tr>
+          <tr><td>10yr equity (net of mortgage)</td><td class="prop-win">~$2.9m</td></tr>
+          <tr><td>Bright-line / tax on gains</td><td>10-year rule applies</td></tr>
+          <tr><td>Liquidity</td><td class="prop-lose">Very low</td></tr>
+          <tr><td>Time burden</td><td class="prop-lose">High — tenants + compliance</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;font-size:0.78rem;color:var(--muted);line-height:1.6">Best for: maximum long-run wealth accumulation if you can absorb early negative cashflow. The leverage is the return engine — not the rent.</div>
+    </div>
+
+    <div class="opt-card com-lev">
+      <span class="opt-label blue">Option 2</span>
+      <div class="opt-title">Commercial Property — Leveraged</div>
+      <div class="opt-sub">$500k as ~40% deposit on a $1.25m commercial asset (max 60–65% LVR)</div>
+      <div class="opt-stat-row">
+        <div class="opt-stat"><div class="sl">Asset value</div><div class="sv">$1.25m</div></div>
+        <div class="opt-stat"><div class="sl">Mortgage</div><div class="sv">$750k</div></div>
+        <div class="opt-stat"><div class="sl">Gross yield</div><div class="sv">6–8%</div></div>
+      </div>
+      <table class="opt-rows">
+        <tbody>
+          <tr><td>Annual gross rent</td><td>~$75–100k on $1.25m</td></tr>
+          <tr><td>Costs (rates, insurance, mgmt)</td><td class="prop-win">~$5–8k (tenants pay outgoings)</td></tr>
+          <tr><td>Mortgage servicing (~8% commercial)</td><td>~$60k/yr</td></tr>
+          <tr><td>Annual net cashflow</td><td class="prop-win">+$12–32k positive from year one</td></tr>
+          <tr><td>Capital growth (5–6% on $1.25m)</td><td class="prop-win">+$62–75k/yr on paper</td></tr>
+          <tr><td>10yr equity (net of mortgage)</td><td class="prop-win">~$1.5–1.8m</td></tr>
+          <tr><td>Bright-line / tax on gains</td><td class="prop-win">No bright-line on commercial</td></tr>
+          <tr><td>Liquidity</td><td class="prop-lose">Low — specialist buyer pool</td></tr>
+          <tr><td>Time burden</td><td>Medium — lease-driven, less maintenance</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;font-size:0.78rem;color:var(--muted);line-height:1.6">Best for: income from day one with leverage upside. NZ commercial leases have tenants paying rates, insurance, and maintenance. Industrial and childcare assets have the most reliable tenants.</div>
+    </div>
+
+    <div class="opt-card res-unl">
+      <span class="opt-label green">Option 3</span>
+      <div class="opt-title">Residential Property — Unleveraged</div>
+      <div class="opt-sub">$500k outright purchase — no mortgage, no bank required</div>
+      <div class="opt-stat-row">
+        <div class="opt-stat"><div class="sl">Asset value</div><div class="sv">$500k</div></div>
+        <div class="opt-stat"><div class="sl">Mortgage</div><div class="sv">None</div></div>
+        <div class="opt-stat"><div class="sl">Gross yield</div><div class="sv">4–6%</div></div>
+      </div>
+      <table class="opt-rows">
+        <tbody>
+          <tr><td>Annual gross rent</td><td>~$20–30k on $500k property</td></tr>
+          <tr><td>Costs (rates, insurance, mgmt)</td><td class="prop-lose">~$8–12k/yr (owner pays)</td></tr>
+          <tr><td>Mortgage servicing</td><td class="prop-win">None</td></tr>
+          <tr><td>Annual net cashflow</td><td class="prop-win">+$12–20k positive</td></tr>
+          <tr><td>Capital growth (7% on $500k)</td><td>+$35k/yr on paper</td></tr>
+          <tr><td>10yr equity (no mortgage)</td><td>~$985k</td></tr>
+          <tr><td>Bright-line / tax on gains</td><td>10-year rule applies</td></tr>
+          <tr><td>Liquidity</td><td class="prop-lose">Very low</td></tr>
+          <tr><td>Time burden</td><td class="prop-lose">High — tenants + compliance</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;font-size:0.78rem;color:var(--muted);line-height:1.6">Best for: positive cashflow and property exposure without the bank relationship. Weakest wealth accumulator of the three property options — no leverage compounding.</div>
+    </div>
+
+    <div class="opt-card shares-opt">
+      <span class="opt-label purple">Option 4</span>
+      <div class="opt-title">Diversified Share Portfolio</div>
+      <div class="opt-sub">$500k across income stocks, growth picks, and ETFs</div>
+      <div class="opt-stat-row">
+        <div class="opt-stat"><div class="sl">Capital</div><div class="sv">$500k</div></div>
+        <div class="opt-stat"><div class="sl">Leverage</div><div class="sv">None</div></div>
+        <div class="opt-stat"><div class="sl">Div yield</div><div class="sv">~5.1%</div></div>
+      </div>
+      <table class="opt-rows">
+        <tbody>
+          <tr><td>Annual gross dividends</td><td class="prop-win">~$10–14k from income bucket</td></tr>
+          <tr><td>Tax on income</td><td class="prop-win">Imputation credits offset most personal tax</td></tr>
+          <tr><td>Debt servicing</td><td class="prop-win">None</td></tr>
+          <tr><td>Annual net cashflow</td><td class="prop-win">+$10–14k growing over time</td></tr>
+          <tr><td>Capital growth (blended 10% p.a.)</td><td>+$50k/yr on $500k</td></tr>
+          <tr><td>10yr portfolio value</td><td class="prop-win">~$1.30m</td></tr>
+          <tr><td>Tax on gains</td><td class="prop-win">No CGT in NZ; PIE ETFs capped at 28%</td></tr>
+          <tr><td>Liquidity</td><td class="prop-win">Very high — sell in minutes</td></tr>
+          <tr><td>Time burden</td><td class="prop-win">Low — passive, no tenants</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;font-size:0.78rem;color:var(--muted);line-height:1.6">Best for: income from day one, maximum flexibility, no debt, no tenants. Wins on every quality-of-life metric. Weaker on raw 10yr wealth vs leveraged property in a rising market.</div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title mb16">10-Year Outcome Comparison — All Four Options</div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th style="color:var(--amber)">1 — Residential Lev.</th>
+          <th style="color:var(--blue)">2 — Commercial Lev.</th>
+          <th style="color:var(--green)">3 — Residential Unlev.</th>
+          <th style="color:var(--purple)">4 — Shares</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Starting capital deployed</td><td>$500k → $2.5m</td><td>$500k → $1.25m</td><td>$500k direct</td><td>$500k direct</td></tr>
+        <tr><td>Growth assumption p.a.</td><td>7% on $2.5m</td><td>5.5% on $1.25m</td><td>7% on $500k</td><td>10% on $500k</td></tr>
+        <tr><td>Gross asset value (10yr)</td><td>~$4.91m</td><td>~$2.14m</td><td>~$985k</td><td>~$1.30m</td></tr>
+        <tr><td>Net equity / value (10yr)</td><td class="prop-win">~$2.9m</td><td class="prop-win">~$1.4m</td><td>~$985k</td><td>~$1.30m</td></tr>
+        <tr><td>Annual income (current)</td><td class="prop-lose">-$50 to -90k/yr</td><td class="prop-win">+$12–32k/yr</td><td>+$12–20k/yr</td><td class="prop-win">+$10–14k/yr</td></tr>
+        <tr><td>Annual income (year 10 est.)</td><td>Breakeven or positive</td><td class="prop-win">+$40–60k/yr</td><td>+$18–28k/yr</td><td class="prop-win">+$20–30k/yr</td></tr>
+        <tr><td>Cashflow risk</td><td class="prop-lose">High — vacancy = crisis</td><td>Medium — lease dependent</td><td>Low</td><td class="prop-win">Very low</td></tr>
+        <tr><td>Liquidity</td><td class="prop-lose">Very low</td><td class="prop-lose">Low</td><td class="prop-lose">Very low</td><td class="prop-win">Very high</td></tr>
+        <tr><td>No CGT / no bright-line</td><td class="prop-lose">No (10yr BL)</td><td class="prop-win">Yes</td><td class="prop-lose">No (10yr BL)</td><td class="prop-win">Yes (NZ)</td></tr>
+        <tr><td>Effort / time commitment</td><td class="prop-lose">High</td><td>Medium</td><td class="prop-lose">High</td><td class="prop-win">Low</td></tr>
+        <tr><td>Best suited for</td><td>Max wealth, long horizon</td><td>Income + growth balance</td><td>Safe, positive cashflow</td><td>Flexibility + income now</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="callout info mb24">
+    <strong>Key insight on commercial:</strong> NZ commercial leases put outgoings (rates, insurance, maintenance) on the <em>tenant</em>. Net yield is close to gross yield — the opposite of residential where costs eat 30–50% of rent. Industrial warehouse and childcare properties currently offer the best combination of yield (6–8%) and tenant security (long leases, low vacancy).
+  </div>
+
+  <div class="callout warn mb24">
+    <strong>Recommendation:</strong> For maximum long-run wealth, leveraged residential wins if you can absorb the negative cashflow over a 10+ year horizon. For income now with leverage and no bright-line exposure, commercial is the standout. For simplicity and flexibility, shares win. A split — e.g. $300k into commercial property + $200k into shares — captures cashflow from both without full concentration in either.
+  </div>
+
+  <div class="card">
+    <div class="card-title mb16">Commercial Property — What to Buy (NZ)</div>
+    <table>
+      <thead><tr><th>Asset Type</th><th>Typical Yield</th><th>Lease Length</th><th>Vacancy Risk</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Industrial / Warehouse</td><td class="prop-win">5.5–7.5%</td><td>3–9 years</td><td class="prop-win">Very low</td><td>Best performer post-COVID; e-commerce tailwind; limited supply in most NZ centres</td></tr>
+        <tr><td>Childcare Centre</td><td class="prop-win">6–7.5%</td><td>10–15 years</td><td class="prop-win">Very low</td><td>Operator-leased; long leases; government-subsidised sector; popular NZ investment</td></tr>
+        <tr><td>Retail Strip</td><td>6–8%</td><td>3–6 years</td><td>Medium</td><td>Location-dependent; foot traffic risk; good near anchor tenants</td></tr>
+        <tr><td>Office (small strata)</td><td>5.5–7%</td><td>2–5 years</td><td class="prop-lose">Higher — WFH impact</td><td>Avoid CBD office; suburban professional services offices more resilient</td></tr>
+        <tr><td>Medical / Healthcare</td><td>5–6.5%</td><td>5–10 years</td><td class="prop-win">Low</td><td>Specialist tenants with high fit-out costs rarely move; strong tenant covenants</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+function tab(name, btn) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('pane-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+document.getElementById('hdate').textContent = new Date().toLocaleDateString('en-NZ', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+function fmt(price, cur) {
+  if (price == null) return '—';
+  return cur === 'NZD' ? `NZ$${price.toFixed(2)}` : `US$${price.toFixed(2)}`;
+}
+function fmtChange(ch, pct) {
+  if (ch == null) return '<span style="color:var(--muted)">—</span>';
+  const s = ch >= 0 ? '+' : '';
+  return `<span class="${ch >= 0 ? 'pos' : 'neg'}">${s}${ch.toFixed(2)} (${s}${pct.toFixed(2)}%)</span>`;
+}
+function fmtRange(lo, hi, cur) {
+  if (!lo || !hi) return '—';
+  const sym = cur === 'NZD' ? 'NZ$' : 'US$';
+  return `${sym}${lo.toFixed(2)}–${sym}${hi.toFixed(2)}`;
+}
+
+const SYMBOLS = ['RKLB','PLTR','IONQ','CEN.NZ','MEL.NZ','SPK.NZ','IFT.NZ','USF.NZ','FNZ.NZ','NZDUSD=X'];
+
+async function fetchPrices() {
+  const status = document.getElementById('status');
+  status.textContent = 'Fetching live market data...';
+  status.style.color = 'var(--amber)';
+  const yfUrl = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${SYMBOLS.join(',')}&fields=regularMarketPrice,regularMarketChange,regularMarketChangePercent,fiftyTwoWeekLow,fiftyTwoWeekHigh,currency`;
+  try {
+    const resp = await fetch(`https://corsproxy.io/?${encodeURIComponent(yfUrl)}`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    const results = data.quoteResponse?.result || [];
+    let nzdusd = null, loaded = 0;
+    results.forEach(q => {
+      if (q.symbol === 'NZDUSD=X') { nzdusd = q.regularMarketPrice; return; }
+      const cur = q.currency === 'NZD' ? 'NZD' : 'USD';
+      const pe = document.getElementById('p-' + q.symbol);
+      const ce = document.getElementById('c-' + q.symbol);
+      const re = document.getElementById('r-' + q.symbol);
+      if (pe) { pe.textContent = fmt(q.regularMarketPrice, cur); loaded++; }
+      if (ce) ce.innerHTML = fmtChange(q.regularMarketChange, q.regularMarketChangePercent);
+      if (re) re.textContent = fmtRange(q.fiftyTwoWeekLow, q.fiftyTwoWeekHigh, cur);
+    });
+    const t = new Date().toLocaleTimeString('en-NZ',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('upd').textContent = t;
+    status.textContent = `Live — ${loaded} stocks updated at ${t}${nzdusd ? ` | NZD/USD: ${nzdusd.toFixed(4)}` : ''}`;
+    status.style.color = 'var(--green)';
+  } catch(e) {
+    status.textContent = `Could not load live prices: ${e.message}. Click Refresh to try again.`;
+    status.style.color = 'var(--red)';
+    document.getElementById('upd').textContent = 'failed';
+  }
+}
+
+function proj() {
+  const cap = parseFloat(document.getElementById('pi-cap').value) || 0;
+  const yld = parseFloat(document.getElementById('pi-yld').value) || 0;
+  const tax = parseFloat(document.getElementById('pi-tax').value) || 0;
+  const gross = cap * (yld / 100);
+  const net = gross * (1 - Math.max(0, tax - 0.28));
+  document.getElementById('po-gross').textContent = `$${Math.round(gross).toLocaleString()}`;
+  document.getElementById('po-net').textContent = `$${Math.round(net).toLocaleString()}`;
+}
+
+proj();
+fetchPrices();
+</script>
+</body>
+</html>
