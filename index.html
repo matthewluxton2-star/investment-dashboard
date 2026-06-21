@@ -100,7 +100,34 @@ tr:last-child td{border-bottom:none}
 .opt-stat .sv{font-size:0.95rem;font-weight:700;margin-top:2px}
 .opt-rows td:first-child{color:var(--muted);font-size:0.8rem;width:52%}
 .opt-rows td:last-child{font-size:0.82rem;font-weight:500}
-@media(max-width:768px){.g2,.g3,.g4{grid-template-columns:1fr}.alloc-legend{grid-template-columns:1fr 1fr}}
+/* Company cards */
+.co-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;display:grid;grid-template-columns:200px 1fr;gap:20px}
+.co-left{border-right:1px solid var(--border);padding-right:20px}
+.co-name{font-size:1rem;font-weight:700;margin-bottom:4px}
+.co-type{font-size:0.7rem;color:var(--muted);margin-bottom:12px}
+.co-min{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:10px;text-align:center;margin-bottom:10px}
+.co-min .cml{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.co-min .cmv{font-size:1.2rem;font-weight:700;color:var(--green)}
+.co-yield{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);border-radius:8px;padding:10px;text-align:center}
+.co-yield .cml{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.co-yield .cmv{font-size:1.2rem;font-weight:700;color:var(--blue)}
+.co-rows td:first-child{color:var(--muted);font-size:0.78rem;width:38%;vertical-align:top;padding:7px 14px}
+.co-rows td:last-child{font-size:0.82rem;padding:7px 14px}
+.sc-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.sc-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sc-box.s1::before{background:var(--amber)}
+.sc-box.s2::before{background:var(--blue)}
+.sc-box.s3::before{background:var(--green)}
+.sc-box.s4::before{background:var(--purple)}
+.sc-box-title{font-size:0.95rem;font-weight:700;margin-bottom:2px}
+.sc-box-sub{font-size:0.75rem;color:var(--muted);margin-bottom:12px}
+.sc-alloc-bar{display:flex;border-radius:6px;overflow:hidden;height:18px;margin:10px 0}
+.sc-alloc-seg{display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;color:#fff}
+.sc-result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sc-res-item{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 10px}
+.sc-res-label{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sc-res-val{font-size:1rem;font-weight:700;margin-top:2px}
+@media(max-width:768px){.g2,.g3,.g4{grid-template-columns:1fr}.alloc-legend{grid-template-columns:1fr 1fr}.co-card{grid-template-columns:1fr}.co-left{border-right:none;border-bottom:1px solid var(--border);padding-right:0;padding-bottom:16px}}
 </style>
 </head>
 <body>
@@ -125,6 +152,7 @@ tr:last-child td{border-bottom:none}
   <button class="tab" onclick="tab('income',this)">Dividend Income</button>
   <button class="tab" onclick="tab('etfs',this)">ETFs</button>
   <button class="tab" onclick="tab('property',this)">Property Options</button>
+  <button class="tab" onclick="tab('commercial',this)">Commercial Deep Dive</button>
 </nav>
 
 <!-- ═══ OVERVIEW ═══ -->
@@ -545,6 +573,242 @@ tr:last-child td{border-bottom:none}
   </div>
 </div>
 
+<!-- ═══ COMMERCIAL DEEP DIVE ═══ -->
+<div id="pane-commercial" class="pane">
+  <div class="sec-head"><h2>Commercial Property — Deep Dive</h2><p>How to access NZ commercial property, who can help, how much you need, and how leverage amplifies the return.</p></div>
+
+  <div class="callout success mb24"><strong>Key finding:</strong> You do NOT need to deploy all $500k into a single commercial property. PMG Funds accepts from $5,000, Augusta from $10,000. You can split capital across listed REITs (buy any amount on Sharesies), unlisted funds, and direct property simultaneously — each serving a different purpose in the portfolio.</div>
+
+  <div class="card mb24">
+    <div class="card-title mb16">Entry Points — How Much You Need</div>
+    <table>
+      <thead><tr><th>Vehicle</th><th>Minimum</th><th>Target Yield</th><th>Liquidity</th><th>Management</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Listed REITs</strong><br><span style="font-size:0.75rem;color:var(--muted)">PFI.NZ, KPG.NZ, PCT.NZ, SPG.NZ</span></td><td class="win">Any amount</td><td>4.9–7.1%</td><td class="win">Instant — sell on NZX</td><td class="win">None</td><td>Liquidity + immediate income</td></tr>
+        <tr><td><strong>PMG Funds</strong></td><td class="win">$5,000</td><td class="win">8–10%</td><td>12-month min; buy-back after</td><td class="win">None</td><td>Highest yield, diversified NZ assets</td></tr>
+        <tr><td><strong>Augusta Funds</strong></td><td>$10,000–$50,000</td><td>~5.75%</td><td>Low — hold until asset sale</td><td class="win">None</td><td>Monthly income, specific asset</td></tr>
+        <tr><td><strong>Oyster Property</strong></td><td>$10,000–$43,000</td><td>6–8%</td><td>Limited redemption windows</td><td class="win">None</td><td>Office, industrial, large-format retail</td></tr>
+        <tr><td><strong>Direct Commercial</strong></td><td>~$375k–$500k deposit</td><td class="win">6–8% gross</td><td class="lose">Very low</td><td>Medium</td><td>Maximum leverage, capital growth</td></tr>
+        <tr><td><strong>Wholesale Funds</strong></td><td class="lose">$750,000+</td><td class="win">10%+ target</td><td>Restricted</td><td class="win">None</td><td>Above current $500k ceiling</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;font-size:0.78rem;color:var(--muted)">Wholesale investor status under NZ's FMC Act requires a single investment of $750k+, net assets >$5m, or annual turnover >$5m. At $500k all retail-tier products above are accessible.</div>
+  </div>
+
+  <div class="sec-head"><h2 style="font-size:0.95rem">Listed NZX REITs — Buy Any Amount</h2><p>Instant access to NZ commercial property returns. Sell in seconds. No management required.</p></div>
+  <div class="g4 mb24">
+    <div class="sc income">
+      <div class="sc-head">
+        <div><div class="sc-ticker">PFI.NZ</div><div class="sc-name">Property for Industry</div></div>
+        <div class="sc-price"><div class="p" id="p-PFI.NZ">—</div><div class="c" id="c-PFI.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-lo">Low Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Div Yield</div><div class="mv">~4.9%</div></div>
+        <div><div class="ml">Focus</div><div class="mv">Industrial</div></div>
+        <div><div class="ml">52W</div><div class="mv" id="r-PFI.NZ">—</div></div>
+      </div>
+      <div class="thesis">Pure-play NZ industrial/logistics portfolio. 300+ tenants, very low vacancy. Benefits from e-commerce and supply chain investment trends. Most defensive of the NZX REITs.</div>
+    </div>
+    <div class="sc income">
+      <div class="sc-head">
+        <div><div class="sc-ticker">KPG.NZ</div><div class="sc-name">Kiwi Property Group</div></div>
+        <div class="sc-price"><div class="p" id="p-KPG.NZ">—</div><div class="c" id="c-KPG.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-med">Med Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Div Yield</div><div class="mv">~5.7%</div></div>
+        <div><div class="ml">Focus</div><div class="mv">Retail/Mixed</div></div>
+        <div><div class="ml">52W</div><div class="mv" id="r-KPG.NZ">—</div></div>
+      </div>
+      <div class="thesis">Sylvia Park, The Base Hamilton, Drury development. NTA $1.18/unit. Currently trading at a discount — capital growth upside if retail recovers. Monthly distributions.</div>
+    </div>
+    <div class="sc income">
+      <div class="sc-head">
+        <div><div class="sc-ticker">PCT.NZ</div><div class="sc-name">Precinct Properties</div></div>
+        <div class="sc-price"><div class="p" id="p-PCT.NZ">—</div><div class="c" id="c-PCT.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-med">Med Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Div Yield</div><div class="mv">~6.5%</div></div>
+        <div><div class="ml">Focus</div><div class="mv">Premium Office</div></div>
+        <div><div class="ml">52W</div><div class="mv" id="r-PCT.NZ">—</div></div>
+      </div>
+      <div class="thesis">Premium Auckland and Wellington CBD office, Queens Wharf precinct. Government and major corporate tenants. Premium stock outperforming secondary office. NTA $1.18/unit.</div>
+    </div>
+    <div class="sc income">
+      <div class="sc-head">
+        <div><div class="sc-ticker">SPG.NZ</div><div class="sc-name">Stride Property Group</div></div>
+        <div class="sc-price"><div class="p" id="p-SPG.NZ">—</div><div class="c" id="c-SPG.NZ">loading</div></div>
+      </div>
+      <span class="tag t-nzx">NZX</span><span class="tag t-med">Med Risk</span>
+      <div class="sc-meta">
+        <div><div class="ml">Div Yield</div><div class="mv">~7.1%</div></div>
+        <div><div class="ml">Focus</div><div class="mv">Diversified</div></div>
+        <div><div class="ml">52W</div><div class="mv" id="r-SPG.NZ">—</div></div>
+      </div>
+      <div class="thesis">Highest NZX REIT yield but payout ratio ~138% of earnings — distributions partly a return of capital. NTA $1.69/unit. Has industrial JV (Industre) which is the quality part of the portfolio. Yield sustainability is a concern.</div>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2 style="font-size:0.95rem">Specialist Fund Managers — Higher Yields, Less Liquid</h2><p>Professional managers running diversified NZ commercial property portfolios. No property management required.</p></div>
+  <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px">
+    <div class="co-card">
+      <div class="co-left">
+        <div class="co-name">PMG Funds</div>
+        <div class="co-type">Unlisted NZ fund manager · Hamilton</div>
+        <div class="co-min"><div class="cml">Min Investment</div><div class="cmv">$5,000</div></div>
+        <div class="co-yield"><div class="cml">Target Return</div><div class="cmv">8–10%</div></div>
+      </div>
+      <div class="co-right">
+        <table class="co-rows"><tbody>
+          <tr><td>Fund types</td><td>Direct Industrial Fund, Direct Office Fund, Growth Fund, Childcare Fund</td></tr>
+          <tr><td>Internal leverage</td><td>Yes — funds ~40–50% geared, amplifying equity returns</td></tr>
+          <tr><td>Distributions</td><td>Quarterly cash distributions</td></tr>
+          <tr><td>Liquidity</td><td>12-month minimum hold; buy-back facility after</td></tr>
+          <tr><td>How to invest</td><td>Apply direct: <strong>pmgfunds.co.nz</strong> — no broker needed</td></tr>
+          <tr><td>Verdict</td><td class="win">Best unlisted option — lowest minimum, highest target return, diversified NZ portfolio</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="co-card">
+      <div class="co-left">
+        <div class="co-name">Augusta Funds Management</div>
+        <div class="co-type">Unlisted syndicates · $1.8bn AUM</div>
+        <div class="co-min"><div class="cml">Min Investment</div><div class="cmv">$10k–$50k</div></div>
+        <div class="co-yield"><div class="cml">Cash Distribution</div><div class="cmv">~5.75%</div></div>
+      </div>
+      <div class="co-right">
+        <table class="co-rows"><tbody>
+          <tr><td>Structure</td><td>Single-asset syndicates — each fund owns one specific NZ commercial property</td></tr>
+          <tr><td>Distributions</td><td>Monthly cash income — useful for cashflow planning</td></tr>
+          <tr><td>Liquidity</td><td>Low — hold until syndicate sells the property (5–10yr horizon typically)</td></tr>
+          <tr><td>Manager</td><td>Augusta Capital (AUG.NZ) is NZX-listed — can also buy shares in the manager itself</td></tr>
+          <tr><td>How to invest</td><td>Via current capital raises: <strong>augusta.co.nz</strong></td></tr>
+          <tr><td>Verdict</td><td>Good for monthly income; lower yield than PMG; single-asset concentration risk per syndicate</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="co-card">
+      <div class="co-left">
+        <div class="co-name">Oyster Property Group</div>
+        <div class="co-type">Unlisted NZ fund manager · Auckland</div>
+        <div class="co-min"><div class="cml">Min Investment</div><div class="cmv">$10k–$43k</div></div>
+        <div class="co-yield"><div class="cml">Target Return</div><div class="cmv">6–8%</div></div>
+      </div>
+      <div class="co-right">
+        <table class="co-rows"><tbody>
+          <tr><td>Fund types</td><td>20+ funds across office, industrial, large-format retail (Bunnings/Mitre10 type anchors)</td></tr>
+          <tr><td>Wholesale tier</td><td>$750k+ minimum unlocks wholesale-only funds with better terms</td></tr>
+          <tr><td>Liquidity</td><td>Limited redemption windows — not instant</td></tr>
+          <tr><td>How to invest</td><td>Apply direct: <strong>oystergroup.co.nz</strong> — check which funds are open</td></tr>
+          <tr><td>Verdict</td><td>Solid option; large-format retail exposure differentiates from PMG's portfolio</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="co-card">
+      <div class="co-left">
+        <div class="co-name">Centuria NZ</div>
+        <div class="co-type">NZ arm of ASX-listed Centuria Capital</div>
+        <div class="co-min"><div class="cml">AUM (Trans-Tasman)</div><div class="cmv">$20bn+</div></div>
+        <div class="co-yield"><div class="cml">Coverage</div><div class="cmv">NZ + AU</div></div>
+      </div>
+      <div class="co-right">
+        <table class="co-rows"><tbody>
+          <tr><td>Structure</td><td>Both retail and wholesale NZ products; part of ASX-listed Centuria Capital (CNI.ASX)</td></tr>
+          <tr><td>Asset classes</td><td>Office, industrial, healthcare, diversified commercial across NZ and Australia</td></tr>
+          <tr><td>Advantage</td><td>Access to Australian commercial assets; cross-Tasman diversification not available from others</td></tr>
+          <tr><td>How to invest</td><td>Via <strong>centuria.co.nz</strong> · Can also buy CNI.ASX on Sharesies for manager exposure</td></tr>
+          <tr><td>Verdict</td><td>Good if you want AU commercial property exposure without direct cross-border complexity</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2 style="font-size:0.95rem">How to Deploy $500k — Four Scenarios</h2><p>Mortgage rates assumed at 5.25% commercial (current 1–2yr range: 4.65–5.5%).</p></div>
+  <div class="g2 mb24">
+    <div class="sc-box s1">
+      <span class="opt-label amber" style="margin-bottom:8px">Scenario A</span>
+      <div class="sc-box-title">All-in Direct — Maximum Leverage</div>
+      <div class="sc-box-sub">$500k as ~40% deposit on a $1.25m industrial or childcare asset</div>
+      <div class="sc-alloc-bar"><div class="sc-alloc-seg" style="flex:100;background:var(--amber)">$500k deposit → $1.25m asset</div></div>
+      <div style="font-size:0.8rem;color:var(--muted);line-height:1.7;margin-bottom:12px">$750k mortgage at 5.25% = $39,375/yr interest. 7% gross yield = $87,500 rent. Tenants pay outgoings. Net: <strong style="color:var(--green)">+$48,125/yr from year one.</strong></div>
+      <div class="sc-result">
+        <div class="sc-res-item"><div class="sc-res-label">Net income/yr</div><div class="sc-res-val" style="color:var(--green)">+$48k</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">Asset growth (5.5%)</div><div class="sc-res-val" style="color:var(--blue)">+$69k/yr</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">10yr equity</div><div class="sc-res-val" style="color:var(--purple)">~$1.5m</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">Liquidity</div><div class="sc-res-val" style="color:var(--red)">Very low</div></div>
+      </div>
+    </div>
+    <div class="sc-box s2">
+      <span class="opt-label blue" style="margin-bottom:8px">Scenario B</span>
+      <div class="sc-box-title">Split — PMG Fund + Direct Property</div>
+      <div class="sc-box-sub">$200k into PMG Funds + $300k as deposit on a $750k commercial property</div>
+      <div class="sc-alloc-bar">
+        <div class="sc-alloc-seg" style="flex:40;background:#10b981">PMG $200k</div>
+        <div class="sc-alloc-seg" style="flex:60;background:var(--blue)">Direct $300k</div>
+      </div>
+      <div style="font-size:0.8rem;color:var(--muted);line-height:1.7;margin-bottom:12px">PMG at 8%: $16,000/yr. $450k mortgage at 5.25% = $23,625/yr. 7% yield on $750k = $52,500. Net: <strong style="color:var(--green)">+$44,875/yr.</strong></div>
+      <div class="sc-result">
+        <div class="sc-res-item"><div class="sc-res-label">Net income/yr</div><div class="sc-res-val" style="color:var(--green)">+$45k</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">Diversification</div><div class="sc-res-val" style="color:var(--green)">High</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">10yr equity</div><div class="sc-res-val" style="color:var(--purple)">~$1.3m</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">Liquidity (PMG)</div><div class="sc-res-val" style="color:var(--amber)">Medium</div></div>
+      </div>
+    </div>
+    <div class="sc-box s3">
+      <span class="opt-label green" style="margin-bottom:8px">Scenario C</span>
+      <div class="sc-box-title">All Unlisted Funds — No Property Headaches</div>
+      <div class="sc-box-sub">$300k PMG Funds + $200k Augusta syndicates</div>
+      <div class="sc-alloc-bar">
+        <div class="sc-alloc-seg" style="flex:60;background:#10b981">PMG $300k</div>
+        <div class="sc-alloc-seg" style="flex:40;background:var(--amber)">Augusta $200k</div>
+      </div>
+      <div style="font-size:0.8rem;color:var(--muted);line-height:1.7;margin-bottom:12px">PMG at 8%: $24,000/yr (quarterly). Augusta at 5.75%: $11,500/yr (monthly). No bank, no tenants. Net: <strong style="color:var(--green)">+$35,500/yr.</strong></div>
+      <div class="sc-result">
+        <div class="sc-res-item"><div class="sc-res-label">Net income/yr</div><div class="sc-res-val" style="color:var(--green)">+$35.5k</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">Management effort</div><div class="sc-res-val" style="color:var(--green)">None</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">10yr equity</div><div class="sc-res-val" style="color:var(--purple)">~$900k</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">Liquidity</div><div class="sc-res-val" style="color:var(--amber)">Low-Med</div></div>
+      </div>
+    </div>
+    <div class="sc-box s4">
+      <span class="opt-label purple" style="margin-bottom:8px">Scenario D</span>
+      <div class="sc-box-title">Listed REITs + Unlisted Mix</div>
+      <div class="sc-box-sub">$150k PFI/KPG on Sharesies + $200k PMG + $150k Augusta</div>
+      <div class="sc-alloc-bar">
+        <div class="sc-alloc-seg" style="flex:30;background:var(--purple)">REITs $150k</div>
+        <div class="sc-alloc-seg" style="flex:40;background:#10b981">PMG $200k</div>
+        <div class="sc-alloc-seg" style="flex:30;background:var(--amber)">Augusta $150k</div>
+      </div>
+      <div style="font-size:0.8rem;color:var(--muted);line-height:1.7;margin-bottom:12px">REITs 5.5%: $8,250/yr. PMG 8%: $16,000/yr. Augusta 5.75%: $8,625/yr. Total: <strong style="color:var(--green)">+$32,875/yr — $150k accessible instantly.</strong></div>
+      <div class="sc-result">
+        <div class="sc-res-item"><div class="sc-res-label">Net income/yr</div><div class="sc-res-val" style="color:var(--green)">+$33k</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">Instant liquidity</div><div class="sc-res-val" style="color:var(--green)">$150k</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">10yr equity</div><div class="sc-res-val" style="color:var(--purple)">~$850k</div></div>
+        <div class="sc-res-item"><div class="sc-res-label">Complexity</div><div class="sc-res-val" style="color:var(--amber)">Low-Med</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title mb16">Scenario Comparison</div>
+    <table>
+      <thead><tr><th>Scenario</th><th>Annual Income (yr 1)</th><th>10yr Equity Est.</th><th>Liquidity</th><th>Complexity</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--amber)">A — Direct leveraged</strong></td><td class="win">+$48k</td><td class="win">~$1.5m</td><td class="lose">Very low</td><td>Medium</td><td>Max wealth accumulation</td></tr>
+        <tr><td><strong style="color:var(--blue)">B — Fund + direct split</strong></td><td class="win">+$45k</td><td>~$1.3m</td><td>Low-Med</td><td>Medium</td><td>Balance of income + growth</td></tr>
+        <tr><td><strong style="color:var(--green)">C — All unlisted funds</strong></td><td>+$35.5k</td><td>~$900k</td><td>Low</td><td class="win">Very low</td><td>Passive income, no property hassle</td></tr>
+        <tr><td><strong style="color:var(--purple)">D — REITs + unlisted mix</strong></td><td>+$33k</td><td>~$850k</td><td class="win">Medium-High</td><td class="win">Low</td><td>Flexibility + income now</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <strong>Recommended starting path:</strong> Start with <strong>Scenario D</strong> — $150k into PFI.NZ and KPG.NZ on Sharesies (instant, no commitment) and $200k into PMG Funds (apply at pmgfunds.co.nz). Hold $150k in a term deposit. This gives $33k/yr in income, $150k accessible instantly if needed, and 12 months to evaluate direct property options before committing remaining capital. You can always move toward Scenario A or B once you've found the right asset and secured commercial finance.
+  </div>
+</div>
+
 <script>
 function tab(name, btn) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
@@ -570,7 +834,7 @@ function fmtRange(lo, hi, cur) {
   return `${sym}${lo.toFixed(2)}–${sym}${hi.toFixed(2)}`;
 }
 
-const SYMBOLS = ['RKLB','PLTR','IONQ','CEN.NZ','MEL.NZ','SPK.NZ','IFT.NZ','USF.NZ','FNZ.NZ','NZDUSD=X'];
+const SYMBOLS = ['RKLB','PLTR','IONQ','CEN.NZ','MEL.NZ','SPK.NZ','IFT.NZ','USF.NZ','FNZ.NZ','PFI.NZ','KPG.NZ','PCT.NZ','SPG.NZ','NZDUSD=X'];
 
 async function fetchPrices() {
   const status = document.getElementById('status');
